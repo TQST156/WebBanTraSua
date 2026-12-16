@@ -1,0 +1,45 @@
+﻿@model WebBanTraSua.Models.Products
+
+@{
+    ViewBag.Title = "Chi tiết sản phẩm";
+}
+
+<div class="mb-3 d-flex justify-content-between">
+    <a href="@Url.Action("Index", "Products")" class="btn btn-outline-secondary btn-sm">← Quay lại danh sách</a>
+    <a href="@Url.Action("Index", "Cart")" class="btn btn-milktea btn-sm">🛒 Xem Giỏ Hàng</a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+        <strong>Thành công!</strong> @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="card card-milktea p-4">
+    <div class="row align-items-center g-4">
+        <div class="col-md-5 text-center">
+            <div class="rounded-4 d-flex align-items-center justify-content-center mx-auto" style="height: 260px; background-color: #f3e9e1; font-size: 6rem;">
+                🧋
+            </div>
+        </div>
+        <div class="col-md-7">
+            <span class="badge bg-warning text-dark mb-2">Best Seller</span>
+            <h2 class="fw-bold mb-3" style="color: #6f4e37;">@Model.ProductName</h2>
+            <p class="fs-3 price-tag mb-3">@Model.Price.ToString("N0") VNĐ</p>
+            <hr />
+            <h6 class="fw-bold text-uppercase text-muted small">Mô tả chi tiết sản phẩm:</h6>
+            <p class="fs-6 lh-base mb-4">@Model.Description</p>
+
+            <div class="d-flex gap-3">
+                <a href="@Url.Action("AddToCart", "Cart", new { id = Model.ProductId })" class="btn btn-milktea btn-lg px-4">
+                    + Cho vào giỏ hàng
+                </a>
+                <a href="@Url.Action("Index", "Cart")" class="btn btn-outline-milktea btn-lg px-4">
+                    Xem giỏ hàng
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,49 @@
+﻿@model IEnumerable<WebBanTraSua.Models.Products>
+
+@{
+    ViewBag.Title = "Danh sách sản phẩm";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+        <h2 class="fw-bold mb-0" style="color: #6f4e37;">Menu Trà Sữa Hôm Nay</h2>
+        <p class="text-muted mb-0">Chọn hương vị yêu thích của bạn</p>
+    </div>
+    <a href="@Url.Action("Index", "Cart")" class="btn btn-milktea px-4 py-2 fw-semibold">
+        🛒 Xem Giỏ Hàng
+    </a>
+</div>
+
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show shadow-sm" role="alert">
+        <strong>Thành công!</strong> @TempData["SuccessMessage"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<div class="row g-4">
+    @foreach (var item in Model)
+    {
+        <div class="col-md-6 col-lg-4">
+            <div class="card card-milktea h-100 p-3 d-flex flex-column justify-content-between">
+                <div>
+                    <div class="rounded-3 mb-3 d-flex align-items-center justify-content-center" style="height: 140px; background-color: #f3e9e1; font-size: 3.5rem;">
+                        🧋
+                    </div>
+                    <h5 class="fw-bold mb-2">@item.ProductName</h5>
+                    <p class="price-tag mb-3">@item.Price.ToString("N0") VNĐ</p>
+                </div>
+
+                <div class="d-flex gap-2 mt-2">
+                    <a href="@Url.Action("Details", "Products", new { id = item.ProductId })" class="btn btn-outline-milktea flex-fill">
+                        Chi tiết
+                    </a>
+                    <a href="@Url.Action("AddToCart", "Cart", new { id = item.ProductId })" class="btn btn-milktea flex-fill">
+                        + Giỏ hàng
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
